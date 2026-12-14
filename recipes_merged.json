@@ -19986,5 +19986,42 @@
    "pass": "on intake",
    "log": []
   }
+ },
+ {
+  "name": "Cheesy Hasselback Potato Gratin—Kenji",
+  "categories": [
+   "Vegetables"
+  ],
+  "source": "J. Kenji López-Alt (Serious Eats / NYT Cooking)",
+  "source_url": "https://cooking.nytimes.com/recipes/1017724-cheesy-hasselback-potato-gratin",
+  "servings": "6",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "Start at least 3 hours before you want to eat",
+  "ingredients": "3 ounces (85 g) finely grated Gruyère or Comté cheese\n2 ounces (60 g) finely grated Parmigiano-Reggiano cheese\n2 cups (480 ml) heavy cream\n1 tablespoon (3.4 g) fresh thyme leaves, roughly chopped\n2 medium cloves garlic, minced\nKosher salt and freshly ground black pepper\n3 to 3 1/2 pounds (1.4 to 1.6 kg) russet potatoes, peeled and sliced 1/8 inch thick on a mandoline slicer (5 to 6 medium potatoes; see note)\n2 tablespoons (30 g) unsalted butter",
+  "directions": "Adjust oven rack to middle position and preheat oven to 400°F. Grease a 2-quart baking dish with butter.\n\nCombine the cheeses in a large bowl. Transfer one-third of the cheese to a small bowl and set aside. Add the cream, garlic and thyme to the large bowl and season with salt and pepper.\n\nAdd the potato slices and toss with your hands until every slice is coated, separating any that stick together.\n\nGather the slices into neat stacks and stand them on their edges in the dish, packing them tightly until the dish is full. Wedge any spare slices into the gaps.\n\nPour the remaining cream mixture over the potatoes until it comes about halfway up. Season the top with salt and pepper.\n\nCover with foil and bake 30 minutes. Uncover and bake about 30 minutes more, until the top is pale golden.\n\nScatter the reserved cheese over the top and bake about 30 minutes more, until deep golden brown and crisp at the edges and a knife slides into the potatoes with no resistance (205–210°F in the center). Let rest 10 minutes before serving.",
+  "description": "RM 12/26: Tastes great. Made in the 10¼-inch cast iron skillet: it took about 2.4 kg peeled potatoes, about 50% more than the 1.6 kg we started with. Salt at 1% of the total weight was right, so lock that ratio in. Prep took over an hour. Start at least 3 hours before you want to eat. OXO handheld mandoline on notch 2.",
+  "notes": "Directions written from the technique December 2026, because both Serious Eats and NYT Cooking are blocked to Claude (SITE_BLOCKED). The ingredient list is from Robert's screenshot of the Serious Eats version. Check the directions against a pasted copy of the original page.",
+  "created": "2026-12-14 12:00:00",
+  "_origin": "Robert",
+  "timing": {
+   "total_min": 180,
+   "total": "3 h",
+   "source": "stated",
+   "unattended_min": 100,
+   "unattended": "1 h 40 min",
+   "active_min": 65,
+   "active": "1 h 5 min",
+   "active_est": true
+  },
+  "claude_opt": {
+   "changes": "Weigh the salt: about 1.1% of the peeled potato weight in Diamond Crystal (27 g for 2.4 kg); dissolve most of it in the cream. Your 12/26 note confirmed this ratio. Bring the filled skillet to a gentle bubble on the stove, then cover for 20 minutes, not 30.",
+   "delta_min": -10,
+   "confidence": "high",
+   "kind": "technique",
+   "none": false,
+   "pass": "on intake",
+   "log": []
+  }
  }
 ]
