@@ -13,7 +13,7 @@ the backup, so there are no `pre-*.json` copies any more.
 
     python3 recipe.py find <words>         # which recipe
     python3 recipe.py show "<name>"        # read it (cheap - do this, not project_read)
-    python3 recipe.py note|replace|set|opt|optlog|time|category|origin ...   # change it
+    python3 recipe.py note|replace|set|opt|optlog|time|category|origin|tag ...   # change it
     python3 add_recipe.py new.json         # or add one (see the macarthur-recipes skill)
     python3 card.py "<name>"               # printable PDF, cook's notes folded in
 
@@ -67,6 +67,17 @@ for that cook only. A change Robert wants kept is still a `recipe.py` edit.
 
 ## Rules the scripts cannot enforce
 
+- An optimization note is written for a cook: no "n=341", "cooks_note", "stored data"
+  or other database talk. When a fix or a new cook's note makes one stale, rewrite it
+  in the same change. If nothing should change, start it "Nothing worth changing" with
+  `--delta 0`; the page and the print card then leave it out.
+- The family's own dated notes belong in the cook's note, never in `notes`: the print
+  card does not show `notes`.
+- `tags` drive two page filters: `regular` (Robert's rotation) and `george` (mains and
+  sides George eats: beef, breaded chicken, carbs, carrots, cucumbers; no pork or fish).
+  The first category sets the section; later ones are "also in" on the page.
+- "Start ahead" is waiting before the day (rise, brine, marinade, soak), never cooking
+  time, and is never also counted in the total.
 - An ingredient line is carried VERBATIM wherever it is shown: original measure
   and gram weight both, and no quantity invented for a line that has none. For a
   printed card use `card.py`; never retype a recipe into a card or a reply.
@@ -104,18 +115,23 @@ for that cook only. A change Robert wants kept is still a `recipe.py` edit.
 
 ## Open items
 
-- Stubs that need entering from a real source: Beer Can Chicken (no ingredients or
-  method), Corn Muffin Recipe - Ina (fragments of a search page), Cucumber Spread
-  (no quantities or method), Lobster - Steamed (no ingredients).
+- Stubs only the family can fill: Beer Can Chicken (no ingredients or method),
+  Cucumber Spread (no quantities or method), Lobster - Steamed (no ingredients).
+- Flour and Corn Tortillas: the baking powder amount is missing from our copy.
+- Nancy Silverton's Basic Focaccia is the dough only; the LA Times page is blocked,
+  so the bake step in its optimization note is Claude's.
+- Chocolate Chunk Cookies and Flour Bakery Chocolate Chip Cookies are the same
+  Joanne Chang cookie with about 45 g different flour. Kept apart until Robert says.
 - Low-confidence links worth a human look: Hot Artichoke Dip, Plain Pastry for
   Pie Crust.
-- Not yet built: a weeknight shortlist of sub-hour mains George will eat, and
-  green vegetable sides.
-- Project doc `recipes/00-roster-all-441.md` is only a redirect page with stale
-  counts. Remove it once the project instructions point at
-  `recipes/00-roster-complete.md` (only Robert can edit the instructions). The two
-  September report docs were removed on 2 Oct 2026; copies are in
-  `archive/project-docs/`.
+- Project doc `recipes/00-roster-all-441.md` is only a redirect. Remove it once the
+  project instructions point at `recipes/00-roster-complete.md` (only Robert can
+  edit the instructions).
 - The Drive folder `My Drive/Cooking` still holds the Paprika export and the old
-  working files as an archive. Its library/roster/spreadsheet are frozen at
-  2 Oct 2026 unless someone copies `build/` output there.
+  working files as an archive, frozen at 2 Oct 2026.
+
+## December 2026 audit
+
+`archive/audit_dec2026.py` lists every data change made on 21 Dec 2026 (already
+applied; do not run). All ingredient lines, cook's notes and optimization notes were
+read; directions were checked by script and read only where something was flagged.

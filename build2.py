@@ -175,6 +175,7 @@ STOP=set("cup cups tablespoon tablespoons teaspoon teaspoons pound pounds ounce 
 rows=sorted(R,key=lambda r:(cat(r)=="Uncategorized",cat(r).lower(),clean(r.get("name"),True).lower()))
 R2=["# Recipe roster — all %d, one line each"%len(R),"",
 "Complete inventory in compact form: every recipe name, category, servings, total time, provenance flags, whether it carries a cook's note, and main ingredients as keywords.","",
+"Tags: **regular** = in Robert's family rotation · **george-eats** = a main or side George will eat.","",
 "Flags: **RM** = merged from Robert's Gmail archive in Sept 2026 · **NEW** = added to Alan and Steph's collection after Dec 2022 · **NOTE-UPDATED** = older recipe whose note was extended since Dec 2022.","",
 "Use this doc for questions needing the whole collection at once — counting, filtering, ranking, \"what can I make in under 30 minutes\", \"which ones use anchovies\". For a single recipe's full text use the category docs.","",
 "Total time is the recipe's own where it gave one; **about** means it was worked out from the steps. An **ahead:** note means something must happen before the day you cook — that waiting is not in the total.","",
@@ -191,7 +192,7 @@ for r in rows:
         if x in STOP or len(x)<3: continue
         if x not in w: w.append(x)
     f=["RM"] if r["_rm"] else (["NEW"] if r["_new"] else (["NOTE-UPDATED"] if r["_upd"] else []))
-    bits=[c, clean(r.get("servings"),True) or "-", ("" if tm.get("source")=="stated" else "about ")+total]+f+([f"ahead: {tm['ahead_label']}"] if tm.get("ahead_label") else [])+(["has cook's note"] if r["_note"] else [])
+    bits=[c, clean(r.get("servings"),True) or "-", ("" if tm.get("source")=="stated" else "about ")+total]+f+([f"ahead: {tm['ahead_label']}"] if tm.get("ahead_label") else [])+(["has cook's note"] if r["_note"] else [])+[{"regular":"regular","george":"george-eats"}[x] for x in r.get("tags") or []]
     R2.append(f"- **{clean(r.get('name'),True)}** — {' · '.join(bits)} · {' '.join(w[:18])}")
 ro=os.path.join(OUT,"MacArthur Recipes Sep 26 - roster.md")
 open(ro,"w",encoding="utf-8").write("\n".join(R2))
@@ -202,7 +203,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 wb=Workbook(); ws=wb.active; ws.title="Recipe Index"
-ws.append(["Recipe","Category","Source","Serves","Total time","Cook's note","Ingredients","Link","Origin","New since 2022","Note updated"])
+ws.append(["Recipe","Category","Source","Serves","Total time","Total minutes","Start ahead","Cook's note","Ingredients","Link","Origin","New since 2022","Note updated"])
 for r in rows:
     tm=r.get("timing") or {}
     total=tm.get("total") or ""
@@ -211,7 +212,7 @@ for r in rows:
     ws.append([clean(r.get("name"),True),cat(r),clean(r.get("source"),True),clean(r.get("servings"),True),
                total,tm.get("total_min") or "", tm.get("ahead_label") or "",
                clean(r.get("_note"),True)[:1000],ing,url,
-               "Robert" if r["_rm"] else "Alan & Steph","NEW" if r["_new"] else "","UPDATED" if r["_upd"] else ""])
+               "Robert" if r["_rm"] else (r.get("_origin") or "Alan & Steph"),"NEW" if r["_new"] else "","UPDATED" if r["_upd"] else ""])
     if url.startswith("http"):
         c=ws.cell(row=ws.max_row,column=10); c.hyperlink=url; c.value="link"
 ws.freeze_panes="A2"; ws.auto_filter.ref=ws.dimensions

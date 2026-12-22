@@ -18,6 +18,17 @@
   var EACH = /^\s*[A-Za-z.\-]*\s*(?:\([^)]*\)\s*)?each\b/i;
   var PAREN_SKIP = /\bper\b|\bnotes?\b|\beach\b|%|\bsee\b|inch|"|”|\bcm\b|\bmm\b|°|º/i;
 
+  // A parenthesis that gives the SIZE of one item or package, so every number in it stays:
+  // "1 (28-ounce, 794 g) can", "1 (5 to 6 pound) chicken", "1 can (10 3/4 oz., 305 g) soup".
+  var BOX = '(?:cans?|cartons?|pkgs?|packages?|bags?|bottles?|jars?|box(?:es)?|containers?)';
+  var BOX_BEFORE = new RegExp('\\b' + BOX + '\\b\\.?(?:\\s+(?:of\\s+)?[A-Za-z \\-]*)?\\s*$', 'i'), BOX_AFTER = new RegExp('^\\s*' + BOX + '\\b', 'i');
+  var ONLY_COUNT = new RegExp('^\\s*' + NUM + '\\s*$');
+  function sizeParen(line, ps, close) {
+    var inner = line.slice(ps + 1, close), before = line.slice(0, ps);
+    if (!/^\s*(?:about\s*)?[\d½¼¾][^()]*?(?:ounces?|oz|pounds?|lbs?)\b/i.test(inner)) return false;
+    return ONLY_COUNT.test(before) || BOX_BEFORE.test(before) || BOX_AFTER.test(line.slice(close + 1));
+  }
+
   function val(s) {
     s = s.replace(/,/g, '').trim(); var m;
     if ((m = /^(\d+)\s+(\d+)\s*[\/⁄]\s*(\d+)$/.exec(s))) return +m[1] + m[2] / m[3];
@@ -58,7 +69,7 @@
       var ps = parenAt(i);
       if (!skip && ps >= 0) {
         var close = line.indexOf(')', ps), inner = line.slice(ps + 1, close < 0 ? line.length : close);
-        if (ps === frozen || PAREN_SKIP.test(inner) || /^\s*\d+\s*$/.test(inner)) skip = true;   // "(1)" is a footnote mark
+        if (ps === frozen || sizeParen(line, ps, close < 0 ? line.length : close) || PAREN_SKIP.test(inner) || /^\s*\d+\s*$/.test(inner)) skip = true;   // "(1)" is a footnote mark
       }
       if (size) freezeNextParen(after, end);
       prevEnd = skip && !size ? -1 : end;

@@ -22,7 +22,8 @@ recipe is add_recipe.py's job; this is for everything after that.
     python3 recipe.py opt "apple pie" "Cook the filling down first." --delta 15
     python3 recipe.py optlog "apple pie" "RM 10/3/26: tried it, no gap this time."
     python3 recipe.py time "apple pie" --total 75 --hands-on 20
-    python3 recipe.py category "apple pie" Desserts
+    python3 recipe.py category "apple pie" Desserts      (sets the section; earlier ones stay as "also in")
+    python3 recipe.py tag "apple pie" regular            regular | george; untag removes
     python3 recipe.py origin "apple pie" "Alan & Steph"
     python3 recipe.py stats                        current counts, computed not remembered
 
@@ -44,6 +45,8 @@ EDITABLE = {"ingredients", "directions", "notes", "source", "source_url", "servi
 NEEDS_WHY = {"ingredients", "directions", "name"}
 CATS = {"Appetizers","Basics","Bread","Breakfast","Cookies","Desserts","Dinner","Dressings",
         "Drinks","Non-food","Preserves","Salads","Sauces & Condiments","Soup","Vegetables"}
+
+TAGS = {"regular", "george"}   # the phone page's "Our regulars" and "George eats" filters
 
 def load(): return json.load(open(MASTER, encoding="utf-8"))
 def save(R):
@@ -103,7 +106,7 @@ def show(r):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["find", "show", "stats", "note", "replace", "set", "opt", "optlog", "time", "category", "origin"])
+    ap.add_argument("cmd", choices=["find", "show", "stats", "note", "replace", "set", "opt", "optlog", "time", "category", "origin", "tag", "untag"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--why"); ap.add_argument("--file"); ap.add_argument("--date"); ap.add_argument("--who", default="RM")
     ap.add_argument("--delta", type=int); ap.add_argument("--total", type=int); ap.add_argument("--hands-on", type=int, dest="hands_on")
@@ -164,7 +167,15 @@ def main():
 
     elif a.cmd == "category":
         if not rest or rest[0] not in CATS: sys.exit("category must be one of: " + ", ".join(sorted(CATS)))
-        r["categories"] = [rest[0]]; print("category ->", rest[0])
+        r["categories"] = [rest[0]] + [c for c in r.get("categories") or [] if c != rest[0]]
+        print("category ->", ", ".join(r["categories"]))
+
+    elif a.cmd in ("tag", "untag"):
+        if not rest or rest[0] not in TAGS: sys.exit("tag must be one of: " + ", ".join(sorted(TAGS)))
+        tags = [x for x in r.get("tags") or [] if x != rest[0]] + ([rest[0]] if a.cmd == "tag" else [])
+        if tags: r["tags"] = tags
+        else: r.pop("tags", None)
+        print("tags ->", ", ".join(tags) or "(none)")
 
     elif a.cmd == "origin":
         if not rest or not rest[0].strip(): sys.exit('whose recipe? e.g. "Robert", "Laura"; "RM" = the Sept 2026 Gmail archive')
@@ -175,7 +186,7 @@ def main():
         if a.delta is None: sys.exit("--delta is required: minutes added (+) or saved (-), 0 for none")
         o = r.get("claude_opt") or {"log": []}
         o.update({"changes": rest[0].strip(), "delta_min": a.delta,
-                  "none": "nothing worth changing" in rest[0].lower(), "pass": "edit %s" % today().isoformat()})
+                  "none": a.delta == 0 and bool(re.match(r"\W*(nothing|no changes?)\b", rest[0], re.I)), "pass": "edit %s" % today().isoformat()})
         o.setdefault("log", []); r["claude_opt"] = o; print("optimization note rewritten")
 
     elif a.cmd == "optlog":

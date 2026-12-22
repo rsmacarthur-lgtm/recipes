@@ -159,3 +159,14 @@ TSP.update({
 })
 
 CUP.update({'creme fraiche': 230})
+
+# December 2026 audit: phrases that used to fall through to the wrong single word
+CUP.update({
+ "corn or safflower oil":218,"corn oil":218,"safflower oil":218,"peanut vegetable or corn":218,"corn chex":31,"rice chex":30,
+ "rice krispies":27,"rice wine":237,"rice wine vinegar":239,"chinese rice vinegar":239,"shaoxing rice wine":237,"green onion":100,"scallion":100,
+ "confectioner s sugar":113,"confectioners' sugar":113,"jalapeno":144,"jalapeno pepper":144,"jalapeno peppers":144,"bell pepper":149,
+ "red bell pepper":149,"red pepper slices":149,"canned chipotle":240,"canned chipotle pepper":240,"fresh coriander":46,"powdered mustard":106,
+ "garlic salt":288,"seasoned salt":288,
+})
+TSP.update({"powdered mustard":2.2,"fresh coriander":0.96,"coarsely chopped coriander":0.96,"jalapeno pepper":3.0,"jalapeno":3.0,"fresh jalapeno pepper":3.0,
+ "confectioner s sugar":2.4,"canned chipotle pepper":5.0,"green pepper":3.1,"rice wine":4.9})

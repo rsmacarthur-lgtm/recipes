@@ -39,6 +39,9 @@ for r in R:                                   # same anchors as build2.py, so li
     if t.get("total"):
         rec["t"] = ("" if t.get("source") == "stated" else "about ") + t["total"]; rec["tm"] = t.get("total_min")
     if t.get("active"): rec["a"] = ("~" if t.get("active_est") else "") + t["active"]
+    cs = [x.strip() for x in (r.get("categories") or []) if x and x.strip()][1:]
+    if cs: rec["cs"] = cs                 # also filed under
+    if r.get("tags"): rec["g"] = r["tags"]
     if t.get("ahead_label"): rec["h"] = t["ahead_label"]
     if o.get("changes"):
         rec["o"] = clean(o["changes"]); rec["ol"] = [x.strip() for x in (o.get("log") or [])]

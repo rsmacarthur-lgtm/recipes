@@ -30,6 +30,11 @@ const cases = [
   ['3 large eggs', 1.5, '4 1/2 large eggs'],
   ['Juice of 1/2 lime , to taste', 2, 'Juice of 1 lime , to taste'],
   ['1 small-ish head cauliflower (about 2 pounds), green leaves removed', 2, '2 small-ish head cauliflower (about 4 pounds), green leaves removed'],
+  ['1 (28-ounce, 794 g) can whole plum tomatoes in puree', 2, '2 (28-ounce, 794 g) can whole plum tomatoes in puree'],
+  ['1 (8 oz., 227 g) carton whipped cream cheese, softened', 2, '2 (8 oz., 227 g) carton whipped cream cheese, softened'],
+  ['1 can (10 3/4 oz., 305 g) Campbell\'s Cream of Mushroom Soup', 2, '2 can (10 3/4 oz., 305 g) Campbell\'s Cream of Mushroom Soup'],
+  ['1 (5 to 6 pound, 2.3-2.7 kg) roasting chicken', 2, '2 (5 to 6 pound, 2.3-2.7 kg) roasting chicken'],
+  ['5 large plum tomatoes (about 1 pound, 454 g), cored and halved', 2, '10 large plum tomatoes (about 2 pounds, 908 g), cored and halved'.replace('pounds','pound')],
 ];
 let bad = 0;
 for (const [line, k, want] of cases) { const got = s(line, k); if (got !== want) { bad++; console.log('FAIL x' + k + '\n  line: ' + line + '\n  want: ' + want + '\n  got:  ' + got); } }

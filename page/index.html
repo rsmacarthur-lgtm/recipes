@@ -132,9 +132,11 @@ a { color: var(--accent); }
 <script>
 (function () {
   var $ = function (s) { return document.querySelector(s); };
-  var R = [], byId = {}, cat = 'All', onlyNotes = false, quick = false, listScroll = 0;
+  var R = [], byId = {}, cat = 'All', onlyNotes = false, quick = false, regular = false, george = false, listScroll = 0;
   var ticks = {}, cur = null, lock = null, wantLock = false, ask = null, ctl = null;
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  /* 'puree' finds 'purée', and a curly apostrophe matches a straight one */
+  var fold = function (s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").toLowerCase(); };
   var paras = function (s) { return s.split(/\n+/).filter(function (x) { return x.trim(); }); };
   var st = function (r) { return ticks[r.id] || (ticks[r.id] = { i: {}, s: {}, k: 1, req: '', adj: '', msg: '' }); };
 
@@ -170,8 +172,8 @@ a { color: var(--accent); }
     return '<section class="group"><h2>' + esc(title) + ' <span>' + rs.length + '</span></h2><ul class="rows">' + rs.map(row).join('') + '</ul></section>';
   };
   var render = function () {
-    var words = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean);
-    var pool = R.filter(function (r) { return (cat === 'All' || r.c === cat) && (!onlyNotes || r.d) && (!quick || (r.tm && r.tm <= 45 && !r.h)); });
+    var words = fold($('#q').value).split(/\s+/).filter(Boolean);
+    var pool = R.filter(function (r) { return (cat === 'All' || r.c === cat || (r.cs || []).indexOf(cat) >= 0) && (!regular || (r.g || []).indexOf('regular') >= 0) && (!george || (r.g || []).indexOf('george') >= 0) && (!onlyNotes || r.d) && (!quick || (r.tm && r.tm <= 45 && !r.h)); });
     var html = '';
     if (words.length) {
       var hit = function (hay) { return words.every(function (w) { return hay.indexOf(w) >= 0; }); };
@@ -182,7 +184,7 @@ a { color: var(--accent); }
     } else {
       var seen = [];
       pool.forEach(function (r) { if (seen.indexOf(r.c) < 0) seen.push(r.c); });
-      html = seen.map(function (c) { return group(c, pool.filter(function (r) { return r.c === c; })); }).join('');
+      html = cat !== 'All' ? (pool.length ? group(cat, pool) : '') : seen.map(function (c) { return group(c, pool.filter(function (r) { return r.c === c; })); }).join('');
     }
     $('#results').innerHTML = html || '<p class="empty">Nothing matches. Try one word, or clear the filters.</p>';
   };
@@ -191,11 +193,13 @@ a { color: var(--accent); }
     $('#chips').innerHTML =
       '<button class="chip toggle" type="button" data-t="notes" aria-pressed="' + onlyNotes + '">With cook\u2019s notes</button>' +
       '<button class="chip toggle" type="button" data-t="quick" aria-pressed="' + quick + '">45 min or less</button>' +
+      '<button class="chip toggle" type="button" data-t="regular" aria-pressed="' + regular + '">Our regulars</button>' +
+      '<button class="chip toggle" type="button" data-t="george" aria-pressed="' + george + '">George eats</button>' +
       cats.map(function (c) { return '<button class="chip" type="button" data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>'; }).join('');
   };
   $('#chips').addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
-    if (b.dataset.t === 'notes') onlyNotes = !onlyNotes; else if (b.dataset.t === 'quick') quick = !quick; else cat = b.dataset.c;
+    if (b.dataset.t === 'notes') onlyNotes = !onlyNotes; else if (b.dataset.t === 'quick') quick = !quick; else if (b.dataset.t === 'regular') regular = !regular; else if (b.dataset.t === 'george') george = !george; else cat = b.dataset.c;
     var x = $('#chips').scrollLeft; chips(); $('#chips').scrollLeft = x; render();
   });
   $('#q').addEventListener('input', render);
@@ -334,7 +338,7 @@ a { color: var(--accent); }
 
   /* ----- load ----- */
   var start = function (d) {
-    R = d.recipes; R.forEach(function (r) { byId[r.id] = r; r._n = r.n.toLowerCase(); r._all = (r.n + ' ' + (r.s || '') + ' ' + (r.i || '')).toLowerCase(); });
+    R = d.recipes; R.forEach(function (r) { byId[r.id] = r; r._n = fold(r.n); r._all = fold(r.n + ' ' + (r.s || '') + ' ' + (r.i || '')); });
     var noted = R.filter(function (r) { return r.d; }).length;
     $('#count').textContent = R.length + ' recipes · ' + noted + ' with cook\u2019s notes · updated ' + d.updated;
     $('#status').hidden = true; chips(); render();

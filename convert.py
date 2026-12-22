@@ -32,6 +32,12 @@ def nu(u):
     if u in UT: return ('tsp',UT[u])
     return (None,None)
 LOSTSPACE=re.compile(r'(?<![\d/])(\d)(\d/\d)(?![\d/])')
+def same_len(ln):
+    """Odd ways of writing a mixed number, rewritten at the same length so match positions
+    still fit the original line: 1\u20444 -> 1/4, '1-1/2 cups' -> '1 1/2 cups', '1 and 1/4' -> '1     1/4'."""
+    ln=ln.replace('\u2044','/')
+    ln=re.sub(r'(?<![\d/])(\d+)-(?=[1-7]/[2-8]\b)',r'\1 ',ln)
+    return re.sub(r'(?<=\d) and (?=\d/\d)','     ',ln)
 def lost_space(ln):
     """'1 1/2 cups' transcribed without its space reads as 11/2 - eleven halves.
     Refuse to convert such a line; it has produced 1100 g of sugar once already."""
@@ -69,6 +75,11 @@ def weight(x, hi=None):
 
 def in_paren(ln,pos):
     return ln.count('(',0,pos)>ln.count(')',0,pos)
+def is_salt(ln,end):
+    """Is the measured ingredient itself salt? 'low-salt broth', 'no-salt-added stock' and
+    'oil and seasoned with salt' are not: matching the bare word once gave a soup 1.9 kg of stock."""
+    rest=re.sub(r'\(.*?\)',' ',ln[end:].lower()); rest=re.split(r',|;|\bplus\b|\band\b|\bor\b',rest)[0]
+    return bool(re.search(r'(?<![\w-])salt\b(?!-)',rest))
 def salt(ln):
     l=ln.lower()
     if 'morton' in l: return 4.8,"Morton kosher",False
@@ -90,14 +101,14 @@ for r in R:
         if not ln.strip() or HASMET.search(ln): NL.append(ln); continue
         if lost_space(ln):
             NL.append(ln); stats["lost-space fraction, skipped"]+=1; continue
-        m=VOLRE.search(ln)
+        m=VOLRE.search(same_len(ln))
         if m and not in_paren(ln,m.start()):
             try: qv=q(m.group('qty'))
             except Exception: NL.append(ln); stats["unparseable"]+=1; continue
             kind,mult=nu(m.group('unit'))
             if not kind: NL.append(ln); continue
             rest=ln[m.end():]; g=None
-            if re.search(r'\bsalt\b',ln,re.I):
+            if is_salt(ln,m.end()):
                 per,desc,amb=salt(ln)
                 g=qv*mult*per*(48 if kind=='cup' else 1)
                 if amb and is_bake: sn.add(desc)
