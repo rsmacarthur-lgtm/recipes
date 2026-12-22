@@ -3768,14 +3768,14 @@
   ],
   "source": "Flour. Joanne Chang",
   "source_url": "https://www.masterclass.com/articles/chocolate-chunk-cookie-recipe-by-joanne-chang",
-  "servings": "",
+  "servings": "About 2 dozen",
   "prep_time": "",
   "cook_time": "",
   "total_time": "",
   "ingredients": "1 cup (2 sticks/228 grams) unsalted butter, at room temperature\n¾ cup (150 grams) granulated sugar\n¾ cup (165 grams) firmly packed light brown sugar\n2 eggs\n½ teaspoon (2.1 g) vanilla extract\n1 cup (140 grams) unbleached all-purpose flour\n1 cup (150 grams) bread flour\n1 teaspoon (4.6 g) baking soda\n½ teaspoon (1.4 g) kosher salt\n9 ounces (255 grams) semisweet chocolate, chopped (about 1½ cups)\n2½ ounces (70 grams) milk chocolate, chopped (about ½ cup)",
   "directions": "- Using a stand mixer fitted with the paddle attachment (or a handheld mixer or a wooden spoon), cream together the butter granulated sugar, and brown sugar on medium speed for about 5 minutes, or until the mixture is light and fluffy. (This step will take 10 minutes if using a handheld mixer or a spoon.) Stop the mixer a few times and use a rubber spatula to scrape the sides and bottom of the bowl and the paddle to release any clinging butter or sugar. Beat in the eggs and vanilla on medium speed for 2 to 3 minutes, or until thoroughly combined. Scrape the bowl and the paddle again to make sure the eggs are thoroughly incorporated. \n\n- In a medium bowl, stir together the all-purpose flour, bread flour, baking soda, and salt until well mixed. Add the semisweet and milk chocolates and toss to combine. On low speed (or with the wooden spoon), slowly add the flour-chocolate mixture to the butter sugar mixture and then mix just until the flour mixture is totally incorporated and the dough is evenly mixed.\n\n- For the best results, scrape the dough into an airtight container and let it rest in the refrigerator overnight (or for at least 3 to 4 hours) before baking. When you are ready to bake, position a rack in the center of the oven, and heat the oven to 350 degrees F.\n\n- Drop the dough in ¼-cup balls onto a baking sheet, spacing them about 2 inches apart. Flatten each ball slightly with the palm of your hand. Bake for 15 to 18 minutes, or until the cookies are golden brown on the edges and slightly soft in the center. Don't let them get brown through and through. Part of their appeal is the chewiness of the slightly underbaked centers. Let cool on the baking sheet on a wire rack for 5 to 10 minutes, then transfer the cookies to the rack to cool completely.\r\n\nThe cookies can be stored in an airtight container at room temperature for up to 3 days.\nThe unbaked dough can be stored in an airtight container in the refrigerator for up to 1 week.",
-  "description": "",
-  "notes": "Web summary (masterclass.com, 5 stars, 105 ratings). Joanne Chang builds her chocolate chunk cookie around chocolate hand-chopped off bricks rather than chips, so the pieces are large and irregular and the chocolate flavor is more pronounced. She blends bittersweet with a little milk chocolate for a rounder flavor, and cuts bread flour into the all-purpose for extra structure and chew. The method is fussy on purpose: eggs cracked separately and added one at a time, long creaming to aerate the butter and sugar, and a multi-hour chill before baking, all of which give a lighter, crisper cookie.\n\nNote on the source: Author and recipe name match the collection's source (Flour / Joanne Chang) exactly; this is Chang's own published version of the Flour bakery cookie, hosted on MasterClass rather than the cookbook itself.\n\nWeights note: \"kosher salt\" here is taken as Diamond Crystal at 2.8 g per teaspoon, which is what Robert uses. Morton kosher is nearly twice as dense, so if that is what is to hand, weigh rather than scoop.\n\nData fix (Dec 2026 audit): 'milk' and 'chocolate, chopped' were one ingredient split over two lines; rejoined.",
+  "description": "RM 2/13: the 72% cacao was too dark and the 45% cacao from Aldi was not dark enough.\nRM 2/13: Use 1/2 tsp vanilla extract per full recipe, 1/4 per half recipe.",
+  "notes": "Web summary (masterclass.com, 5 stars, 105 ratings). Joanne Chang builds her chocolate chunk cookie around chocolate hand-chopped off bricks rather than chips, so the pieces are large and irregular and the chocolate flavor is more pronounced. She blends bittersweet with a little milk chocolate for a rounder flavor, and cuts bread flour into the all-purpose for extra structure and chew. The method is fussy on purpose: eggs cracked separately and added one at a time, long creaming to aerate the butter and sugar, and a multi-hour chill before baking, all of which give a lighter, crisper cookie.\n\nNote on the source: Author and recipe name match the collection's source (Flour / Joanne Chang) exactly; this is Chang's own published version of the Flour bakery cookie, hosted on MasterClass rather than the cookbook itself.\n\nWeights note: \"kosher salt\" here is taken as Diamond Crystal at 2.8 g per teaspoon, which is what Robert uses. Morton kosher is nearly twice as dense, so if that is what is to hand, weigh rather than scoop.\n\nData fix (Dec 2026 audit): 'milk' and 'chocolate, chopped' were one ingredient split over two lines; rejoined.\n\nMerged Dec 2026: this entry absorbed \"Flour Bakery Chocolate Chip Cookies\", a copy of the same recipe from Robert's email with 35 g more all-purpose and 10 g more bread flour. Joanne Chang's own MasterClass page and a 2011 blog transcription of the Flour cookbook both give 140 g all-purpose and 150 g bread flour, so these amounts are the right ones. Robert's cook's notes from the other copy are kept above.",
   "created": "2022-01-25 21:21:17",
   "rating": 0,
   "difficulty": "",
@@ -3800,7 +3800,10 @@
    "none": false,
    "pass": "opt_p2.json",
    "log": []
-  }
+  },
+  "tags": [
+   "regular"
+  ]
  },
  {
   "uid": "768FAD1C-824B-4FF8-8509-8B0B5C07BF5C",
@@ -18408,49 +18411,6 @@
   }
  },
  {
-  "name": "Flour Bakery Chocolate Chip Cookies",
-  "categories": [
-   "Cookies"
-  ],
-  "source": "Flour Bakery",
-  "source_url": "https://www.masterclass.com/articles/chocolate-chunk-cookie-recipe-by-joanne-chang",
-  "servings": "Makes about 2 dozen cookies",
-  "prep_time": "",
-  "cook_time": "about 11 minutes",
-  "total_time": "",
-  "ingredients": "1 cup (2 sticks; 224 grams) unsalted butter\n3/4 cup (150 grams) granulated sugar\n3/4 cup (175 grams) light brown sugar\n2 eggs\n1 1/4 cup (175 grams) all-purpose flour\n1 cup (160 grams) bread flour\n1 teaspoon (4.6 g) baking soda\n1/2 teaspoon (3.0 g) salt\n1 1/2 cups (9 ounces; 250 grams) chopped semisweet chocolate\n1/2 cup (2.5 ounces; 70 grams) finely chopped milk chocolate",
-  "directions": "Using a stand mixer fitted with a paddle attachment (or mixing by hand with a wooden spoon), beat the butter, granulated sugar, and brown sugar on medium speed until mixture is light and fluffy, about five minutes. Stop the mixer and use a rubber spatula to scrape down the sides and bottom of the bowl and the paddle itself a few times; the sugar and butter love to collect here and stay unmixed. Beat in the eggs and vanilla extract on medium speed until thoroughly combined, two to three minutes. Again scrape the bowl and the paddle to make sure the eggs are thoroughly incorporated.\n\nMix together the all-purpose flour, bread flour, baking soda and salt. Add both chocolates to the flour mix and toss to combine. Turn the mixer to low speed (or continue to use a wooden spoon if mixing by hand) and slowly blend the flour-chocolate mixture into the butter-sugar mixture. Mix until the flour and chocolate are totally incorporated and the dough is completely mixed.\n\nFor best results, scrape dough into a container and let rest in the refrigerator for a day before baking.\n\nThe next day, let cookies come up to room temperature a bit to help with scooping. Scoop 1/4 cup cookies on to round sheet pans. About eight is the max number that will fit on a half sheet pan. Cook at 350 for about 11 minutes? until edges are starting to brown but middles are not at all browned and still puffy. Remove and let cool on the pan for 5 minutes before transferring to a rack.",
-  "description": "RM 2/13: the 72% cacao was too dark and the 45% cacao from Aldi was not dark enough.\nRM 2/13: Use 1/2 tsp vanilla extract per full recipe, 1/4 per half recipe.",
-  "notes": "Merged from Robert's Gmail archive, Sept 2026. Cacao note is the closing 'Note:' line of Robert's own original message of 2/4/2013; the vanilla note is his reply to himself on 2/15/2013 (re-forwarded unchanged to Laura on 8/28/2018, adding nothing new).\n\nWeb summary (masterclass.com, 5 stars (105 ratings)). Joanne Chang of Flour Bakery, Boston. She hand-chops bar chocolate instead of using chips, both so you can pick the chocolate and so the shards give bigger, more irregular pockets than uniform chips do. The dough is built on a mix of bread flour and all-purpose - the bread flour's extra protein gives the chew - and she insists on chilling it overnight, which hydrates the flour and deepens the flavour before baking.\n\nWhat readers report: NO COMMENTS shown on the page.\n\nNote on the source: Confirmed as Joanne Chang's Flour chocolate chunk cookie. The distinctive chocolate split matches the family copy to the gram: 9 oz / 250-255 g semisweet chopped (about 1 1/2 cups) plus 2 1/2 oz / 70 g milk chocolate (about 1/2 cup), as do 3/4 cup/150 g granulated, 3/4 cup/165-175 g light brown, 1 cup/224-228 g butter, 2 eggs, 1 tsp baking soda, 1/2 tsp salt. One variance across printings: MasterClass gives 1 cup/150 g bread flour + 1 cup/140 g AP, the family copy 1 cup/160 g bread + 1 1/4 cups/175 g AP - i.e. the family copy runs about 45 g more flour. Gram weights on the published page are usable for the conversion project. Robert's own notes (72 percent cacao too dark, 45 percent not dark enough; 1/2 tsp vanilla per full recipe) are his, not the author's - note the family ingredient list omits vanilla although the method calls for it, while MasterClass lists 1 tsp.\n\nWeights note: this recipe just says \"salt\", and it predates kosher salt in the family's kitchen, so the gram figures assume table salt at 6 g per teaspoon. If you measure Diamond Crystal by volume instead you will be under-salting by roughly half — go by the grams.\n\nData fix (Sept 2026): this shares a source link with Chocolate Chunk Cookies, but the two ingredient lists differ (flour ratios, chip vs chunk). Treat the link as a lead rather than a citation.",
-  "created": "2026-09-18 12:00:00",
-  "_origin": "RM",
-  "timing": {
-   "total_min": 48,
-   "total": "48 min",
-   "source": "field+est",
-   "active_min": 26,
-   "active": "26 min",
-   "makeahead": [
-    "For best results, scrape dough into a container and let rest in the refrigerator for 1 day before baking."
-   ],
-   "active_est": true,
-   "est_confidence": "medium",
-   "ahead_label": "overnight chill"
-  },
-  "claude_opt": {
-   "changes": "Well-documented reprints of this exact recipe bake 14-17 min at 350°F; your copy's own '11 minutes?' is likely underbaked. Extend it and pull when edges are golden but centers still soft.",
-   "delta_min": 5,
-   "confidence": "high",
-   "kind": "technique",
-   "none": false,
-   "pass": "opt_p2.json",
-   "log": []
-  },
-  "tags": [
-   "regular"
-  ]
- },
- {
   "name": "Fresh Pasta For Two",
   "categories": [
    "Basics",
@@ -19027,10 +18987,7 @@
    "none": false,
    "pass": "opt_p2.json",
    "log": []
-  },
-  "tags": [
-   "regular"
-  ]
+  }
  },
  {
   "name": "Roux",

@@ -124,8 +124,6 @@ for that cook only. A change Robert wants kept is still a `recipe.py` edit.
 - Flour and Corn Tortillas: the baking powder amount is missing from our copy.
 - Nancy Silverton's Basic Focaccia is the dough only; the LA Times page is blocked,
   so the bake step in its optimization note is Claude's.
-- Chocolate Chunk Cookies and Flour Bakery Chocolate Chip Cookies are the same
-  Joanne Chang cookie with about 45 g different flour. Kept apart until Robert says.
 - Low-confidence links worth a human look: Hot Artichoke Dip, Plain Pastry for
   Pie Crust.
 - Project doc `recipes/00-roster-all-441.md` is only a redirect. Remove it once the
