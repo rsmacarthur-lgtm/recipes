@@ -22,6 +22,9 @@ GONE against `published.json`. Then:
 
 1. `Projects project_write` each NEW/CHANGED doc with `local_path`
    `build/docs/<name>` to project path `recipes/<name>`; `project_delete` each GONE.
+   The tool refuses to replace a doc whose current text has not been shown in this
+   session. Read it (or let the refusal print it), then write: about 25,000 tokens a
+   doc, so batch edits before publishing.
 2. `python3 publish_prep.py --mark`
 3. Refresh the phone page: `python3 page.py`, then Artifact publish with
    `url` https://claude.ai/artifact/ARwkTugsPV1RqGrtng8zmQ, `file_path`
@@ -81,7 +84,8 @@ for that cook only. A change Robert wants kept is still a `recipe.py` edit.
 - An ingredient line is carried VERBATIM wherever it is shown: original measure
   and gram weight both, and no quantity invented for a line that has none. For a
   printed card use `card.py`; never retype a recipe into a card or a reply.
-- Never `project_read` a category doc or the roster to check it. It returns the
+- Never `project_read` a category doc or the roster to check it. The one reason to
+  read one is that step 1 of the loop requires it before a write. It returns the
   whole document into context, about 25,000 tokens each. `build/docs/` holds the
   same text; `recipe.py show` holds one recipe.
 - Never run `timeblock.py` on the whole master to time one recipe: it rebuilds
